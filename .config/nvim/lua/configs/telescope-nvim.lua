@@ -72,6 +72,9 @@ require('telescope').setup{
       }
     }
   },
+  pickers = {
+    buffers = { sort_mru = true },
+  },
 }
 
 require('telescope').load_extension('fzf')

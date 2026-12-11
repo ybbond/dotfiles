@@ -167,20 +167,8 @@ return {
 
   {
     'Bekaboo/dropbar.nvim',
-    dir = '~/poss/dropbar.nvim',
     config = function()
       local dropbar_api = require('dropbar.api')
-      -- vim.keymap.set('n', '<C-t><C-o>', function()
-      --   -- dropbar doesn't catch <C-c> in its getchar(), leaving pick labels up and the bar frozen; undo that
-      --   local bar = require('dropbar.utils').bar.get_current()
-      --   local ok, err = pcall(dropbar_api.pick)
-      --   if not ok and bar then
-      --     for _, component in ipairs(bar.components) do component:restore() end
-      --     bar.in_pick_mode = false
-      --     bar:redraw()
-      --   end
-      --   if not ok and not tostring(err):find('Keyboard interrupt') then error(err, 0) end
-      -- end, { desc = 'Pick symbol' })
       vim.keymap.set('n', '<C-t><C-o>', dropbar_api.pick, { desc = 'Pick symbol' })
 
       local default_enable = require('dropbar.configs').opts.bar.enable
